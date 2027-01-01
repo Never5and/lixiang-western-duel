@@ -4050,7 +4050,8 @@ async function preview(el){
 /* Two windows can share a local channel. Independent browsers connect through
    the optional LAN-only HTTP relay. No cloud endpoints, accounts or uploads. */
 const lanMode=document.body.dataset.lan==='1';
-const galleryPage=location.origin==='https://never5and.github.io'&&!lanMode;
+const mirrorPage=location.origin==='https://a59a07b6183bd1a9b.app.workbuddy.host';
+const galleryPage=(location.origin==='https://never5and.github.io'||mirrorPage)&&!lanMode;
 let hallChannel=null;
 // An already paired gallery grants a fresh, scoped channel for this match.
 // Keep the outer room connected when the players leave the duel.
@@ -4072,6 +4073,7 @@ function attachHall(){
 function openGallery(){
   if(!galleryPage)return;
   const url=new URL('/ten-views-play/games/',location.origin);
+  if(mirrorPage)url.searchParams.set('sharecode',new URLSearchParams(location.search).get('sharecode')||'SQBIPW2JK6');
   url.searchParams.set('dual','1');url.searchParams.set('game','western');
   location.assign(url.href)
 }
